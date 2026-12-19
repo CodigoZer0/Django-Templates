@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Mi título en base.html{% endblock title %}</title>
+    <style>
+        .bold {
+            font-weight: bold;
+            color: #2681b5;
+        }
+    </style>
+</head>
+<body>
+    {% block content %}
+    Contenido de base.html
+    {% endblock content %}
+</body>
+</html>

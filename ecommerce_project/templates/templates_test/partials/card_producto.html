@@ -1,0 +1,17 @@
+<div>
+    <p {% if es_destacado %}class="bold"{% endif %}>
+        #{{ numero }} - {{ producto.nombre|title }}
+        {% if etiqueta %}({{ etiqueta }}){% endif %}
+    </p>
+    <p>
+        Categoría: {{ producto.categoria|upper }} |
+        Precio: ${{ producto.precio|floatformat:2 }} |
+        Stock:
+        {% if producto.stock > 0 %}
+            {{ producto.stock }} unidad{{ producto.stock|pluralize:"es" }}
+        {% else %}
+            Agotado
+        {% endif %}
+    </p>
+</div>
+<hr>

@@ -1,0 +1,21 @@
+{% extends "templates_test/base.html" %}
+
+{% block title %}{{ titulo|title }}{% endblock title %}
+
+{% block content %}
+    <h1>{{ titulo|title }}</h1>
+
+    {% include "templates_test/partials/alerta.html" with titulo_alerta="Herencia activa" mensaje="Este template también hereda de base.html y reutiliza los mismos componentes con variables distintas." only %}
+
+    <h2>Productos destacados ({{ productos|length }})</h2>
+
+    {% for producto in productos %}
+        {% if forloop.counter|divisibleby:2 %}
+            {% include "templates_test/partials/card_producto.html" with producto=producto numero=forloop.counter es_destacado=True etiqueta="Par (divisible entre 2)" only %}
+        {% else %}
+            {% include "templates_test/partials/card_producto.html" with producto=producto numero=forloop.counter es_destacado=False etiqueta="Destacado" only %}
+        {% endif %}
+    {% empty %}
+        <p>No hay productos destacados.</p>
+    {% endfor %}
+{% endblock content %}

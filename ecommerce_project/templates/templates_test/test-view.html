@@ -1,0 +1,38 @@
+{% extends "templates_test/base.html" %}
+
+{% block title %}{{ titulo|title }}{% endblock title %}
+
+{% block content %}
+    <h1>{{ titulo|title }}</h1>
+
+    <h2>Ejemplos de Filtros</h2>
+    <ul>
+        <li>Título en mayúsculas (<code>upper</code>): {{ titulo|upper }}</li>
+        <li>Descripción resumida (<code>truncatewords:12</code>): {{ descripcion|truncatewords:12 }}</li>
+        <li>Total de productos (<code>length</code>): {{ productos|length }}</li>
+        <li>Fecha formateada (<code>date</code>): {{ fecha_actual|date:"d/m/Y H:i" }}</li>
+        <li>Valor por defecto (<code>default</code>): {{ notas_opcionales|default:"Sin notas adicionales registradas." }}</li>
+    </ul>
+
+    {% include "templates_test/partials/alerta.html" with titulo_alerta="Regla del ciclo for" mensaje="Las iteraciones divisibles entre 3 (usando forloop.counter|divisibleby:3) usan la clase bold." only %}
+
+    <h2>Listado con Ciclo <code>for</code> y Atributos de <code>forloop</code></h2>
+
+    {% for producto in productos %}
+        {% if forloop.first %}
+            <p class="bold">Inicio del listado (iteración #{{ forloop.counter }}):</p>
+        {% endif %}
+
+        {% if forloop.counter|divisibleby:3 %}
+            {% include "templates_test/partials/card_producto.html" with producto=producto numero=forloop.counter es_destacado=True etiqueta="Iteración divisible entre 3" only %}
+        {% else %}
+            {% include "templates_test/partials/card_producto.html" with producto=producto numero=forloop.counter es_destacado=False etiqueta="" only %}
+        {% endif %}
+
+        {% if forloop.last %}
+            <p class="bold">Fin del listado (total iterado: {{ forloop.counter }} de {{ productos|length }}).</p>
+        {% endif %}
+    {% empty %}
+        <p>No hay productos disponibles.</p>
+    {% endfor %}
+{% endblock content %}
